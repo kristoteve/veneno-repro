@@ -1,0 +1,57 @@
+#EXTM3U
+#EXTINF:-1 tvg-id="La 1 HD" tvg-name="La 1 HD" tvg-logo="https://i.ibb.co/h1YdnLX2/LA1jpg.jpg" group-title="▆ ▇ TDT España ▇ ▆",La 1 HD
+http://77.72.17.215:80/*/**/8284
+#EXTINF:-1 tvg-id="La 1 HD" tvg-name="La 1 FHD" tvg-logo="https://i.ibb.co/h1YdnLX2/LA1jpg.jpg" group-title="▆ ▇ TDT España ▇ ▆",La 1 FHD
+http://77.72.17.215:80/*/**/8285
+#EXTINF:-1 tvg-id="La 2" tvg-name="La 2 SD" tvg-logo="https://i.ibb.co/WNPfqhW1/LA2.jpg" group-title="▆ ▇ TDT España ▇ ▆",La 2 SD
+http://77.72.17.215:80/*/**/8286
+#EXTINF:-1 tvg-id="La 2" tvg-name="La 2 HD" tvg-logo="https://i.ibb.co/WNPfqhW1/LA2.jpg" group-title="▆ ▇ TDT España ▇ ▆",La 2 HD
+http://77.72.17.215:80/*/**/17283
+#EXTINF:-1 tvg-id="La 2" tvg-name="La 2 FHD" tvg-logo="https://i.ibb.co/WNPfqhW1/LA2.jpg" group-title="▆ ▇ TDT España ▇ ▆",La 2 FHD
+http://77.72.17.215:80/*/**/8288
+#EXTINF:-1 tvg-id="Antena 3 HD" tvg-name="Antena 3 SD" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/0/03/Antena_3.svg/120px-Antena_3.svg.png" group-title="▆ ▇ TDT España ▇ ▆",Antena 3 SD
+http://77.72.17.215:80/*/**/8289
+#EXTINF:-1 tvg-id="Antena 3 HD" tvg-name="Antena 3 HD" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/0/03/Antena_3.svg/120px-Antena_3.svg.png" group-title="▆ ▇ TDT España ▇ ▆",Antena 3 HD
+http://77.72.17.215:80/*/**/8290
+#EXTINF:-1 tvg-id="Antena 3 HD" tvg-name="Antena 3 FHD" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/0/03/Antena_3.svg/120px-Antena_3.svg.png" group-title="▆ ▇ TDT España ▇ ▆",Antena 3 FHD
+http://77.72.17.215:80/*/**/8291
+#EXTINF:-1 tvg-id="Cuatro" tvg-name="Cuatro SD" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/c/ce/Cuatro.svg/120px-Cuatro.svg.png" group-title="▆ ▇ TDT España ▇ ▆",Cuatro SD
+http://77.72.17.215:80/*/**/26
+#EXTINF:-1 tvg-id="Cuatro" tvg-name="Cuatro HD" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/c/ce/Cuatro.svg/120px-Cuatro.svg.png" group-title="▆ ▇ TDT España ▇ ▆",Cuatro HD
+http://77.72.17.215:80/*/**/27
+#EXTINF:-1 tvg-id="Cuatro" tvg-name="Cuatro FHD" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/c/ce/Cuatro.svg/120px-Cuatro.svg.png" group-title="▆ ▇ TDT España ▇ ▆",Cuatro FHD
+http://77.72.17.215:80/*/**/28
+#EXTINF:-1 tvg-id="Telecinco HD" tvg-name="Telecinco SD" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/f/fc/Telecinco.svg/120px-Telecinco.svg.png" group-title="▆ ▇ TDT España ▇ ▆",Telecinco SD
+http://77.72.17.215:80/*/**/29
+#EXTINF:-1 tvg-id="Telecinco HD" tvg-name="Telecinco HD" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/f/fc/Telecinco.svg/120px-Telecinco.svg.png" group-title="▆ ▇ TDT España ▇ ▆",Telecinco HD
+http://77.72.17.215:80/*/**/30
+#EXTINF:-1 tvg-id="Telecinco HD" tvg-name="Telecinco FHD" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/f/fc/Telecinco.svg/120px-Telecinco.svg.png" group-title="▆ ▇ TDT España ▇ ▆",Telecinco FHD
+http://77.72.17.215:80/*/**/32
+#EXTINF:-1 tvg-id="La Sexta HD" tvg-name="La Sexta SD" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/8/8a/La_Sexta.svg/113px-La_Sexta.svg.png" group-title="▆ ▇ TDT España ▇ ▆",La Sexta SD
+http://77.72.17.215:80/*/**/33
+#EXTINF:-1 tvg-id="La Sexta HD" tvg-name="La Sexta HD" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/8/8a/La_Sexta.svg/113px-La_Sexta.svg.png" group-title="▆ ▇ TDT España ▇ ▆",La Sexta HD
+http://77.72.17.215:80/*/**/34
+#EXTINF:-1 tvg-id="La Sexta HD" tvg-name="La Sexta FHD" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/8/8a/La_Sexta.svg/113px-La_Sexta.svg.png" group-title="▆ ▇ TDT España ▇ ▆",La Sexta FHD
+http://77.72.17.215:80/*/**/35
+#EXTINF:-1 tvg-id="" tvg-name="G-Loc (2020)" tvg-logo="https://image.tmdb.org/t/p/w600_and_h900_bestv2/slAzFdmaGKxKH9qI8OEIocD3z1u.jpg" group-title="▆ ▇ Videoclub Peliculas ▇ ▆",G-Loc (2020)
+http://77.72.17.215:80/movie/*/**/43492.mkv
+#EXTINF:-1 tvg-id="" tvg-name="Jesus Revolution (2023)" tvg-logo="https://image.tmdb.org/t/p/w600_and_h900_bestv2/ajQaw8mMCU30OR3y2eeHrLLxzpr.jpg" group-title="▆ ▇ Videoclub Peliculas ▇ ▆",Jesus Revolution (2023)
+http://77.72.17.215:80/movie/*/**/43493.mkv
+#EXTINF:-1 tvg-id="" tvg-name="En Modo Asesino (2020)" tvg-logo="https://image.tmdb.org/t/p/w600_and_h900_bestv2/mGKdrPQDkDS8xsv0ogLasgQVyGs.jpg" group-title="▆ ▇ Videoclub Peliculas ▇ ▆",En Modo Asesino (2020)
+http://77.72.17.215:80/movie/*/**/43494.mkv
+#EXTINF:-1 tvg-id="" tvg-name="Retorno a Seul (2022)" tvg-logo="https://image.tmdb.org/t/p/w600_and_h900_bestv2/qKVu2QqARzNZUkO9IpoSFaOXIRG.jpg" group-title="▆ ▇ Videoclub Peliculas ▇ ▆",Retorno a Seul (2022)
+http://77.72.17.215:80/movie/*/**/43495.mkv
+#EXTINF:-1 tvg-id="" tvg-name="Scarlet (L'envol) (2023)" tvg-logo="https://image.tmdb.org/t/p/w600_and_h900_bestv2/iTRkvUxgoBwbV2MdhSrP61OWEca.jpg" group-title="▆ ▇ Videoclub Peliculas ▇ ▆",Scarlet (L'envol) (2023)
+http://77.72.17.215:80/movie/*/**/43496.mkv
+#EXTINF:-1 tvg-id="" tvg-name="Tácticas de amor 2 (2023)" tvg-logo="https://image.tmdb.org/t/p/w600_and_h900_bestv2/bswrvLhN2TbpKx4B8JRDcUpRALk.jpg" group-title="▆ ▇ Videoclub Peliculas ▇ ▆",Tácticas de amor 2 (2023)
+http://77.72.17.215:80/movie/*/**/43497.mkv
+#EXTINF:-1 tvg-id="" tvg-name="Amigos hasta la muerte (2023)" tvg-logo="https://image.tmdb.org/t/p/w600_and_h900_bestv2/jqSNWHKAmVudHhMDhUuV8qhSJLt.jpg" group-title="▆ ▇ Videoclub Peliculas ▇ ▆",Amigos hasta la muerte (2023)
+http://77.72.17.215:80/movie/*/**/43479.mkv
+#EXTINF:-1 tvg-id="" tvg-name="Los tres mosqueteros: D'Artagnan (2023)" tvg-logo="https://image.tmdb.org/t/p/w600_and_h900_bestv2/dxQDJ8LhQQvkGbJmiB1i2gt38Ok.jpg" group-title="▆ ▇ Videoclub Peliculas ▇ ▆",Los tres mosqueteros: D'Artagnan (2023)
+http://77.72.17.215:80/movie/*/**/43480.mkv
+#EXTINF:-1 tvg-id="" tvg-name="Don Cochecito y los caballeros templarios (2023)" tvg-logo="https://image.tmdb.org/t/p/w600_and_h900_bestv2/9Ugq6JtYf5YyDzeGHSmGnLC7hng.jpg" group-title="▆ ▇ Videoclub Peliculas ▇ ▆",Don Cochecito y los caballeros templarios (2023)
+http://77.72.17.215:80/movie/*/**/43461.mkv
+#EXTINF:-1 tvg-id="" tvg-name="El caftán azul (2023)" tvg-logo="https://image.tmdb.org/t/p/w600_and_h900_bestv2/nvEIodsUKbE5wR7WTHJZifMIu1R.jpg" group-title="▆ ▇ Videoclub Peliculas ▇ ▆",El caftán azul (2023)
+http://77.72.17.215:80/movie/*/**/43451.mkv
+#EXTINF:-1 tvg-id="" tvg-name="Mari(dos) (2023)" tvg-logo="https://image.tmdb.org/t/p/w600_and_h900_bestv2/utC68GeR21AviTiosDBIVpqIp6N.jpg" group-title="▆ ▇ Videoclub Peliculas ▇ ▆",Mari(dos) (2023)
+http://77.72.17.215:80/movie/*/**/43452.mkv

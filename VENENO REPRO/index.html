@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VENENO REPRO - IPTV Player</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Cabecera -->
+        <header class="header">
+            <h1><i class="fas fa-tv"></i> VENENO REPRO</h1>
+            <div class="header-controls">
+                <div class="status">
+                    <span id="statusText">Conectando...</span>
+                    <div class="status-indicator" id="statusIndicator"></div>
+                </div>
+                <button id="viewLogs" class="btn-icon" title="Ver logs de errores">
+                    <i class="fas fa-exclamation-triangle"></i>
+                </button>
+                <button id="debugMode" class="btn-icon" title="Modo depuración">
+                    <i class="fas fa-bug"></i>
+                </button>
+            </div>
+        </header>
+
+        <!-- Contenido principal -->
+        <div class="main-content">
+            <!-- Panel izquierdo: Listas y canales -->
+            <div class="left-panel">
+                <!-- Botón para cargar listas -->
+                <div class="section-header">
+                    <h2><i class="fas fa-list"></i> Listas M3U</h2>
+                    <div class="section-actions">
+                        <button id="refreshLists" class="btn-icon" title="Actualizar listas">
+                            <i class="fas fa-sync-alt"></i>
+                        </button>
+                        <button id="uploadM3U" class="btn-icon" title="Subir lista M3U">
+                            <i class="fas fa-upload"></i>
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="lists-container" id="listsContainer">
+                    <!-- Las listas se cargarán aquí -->
+                    <div class="loading">Cargando listas...</div>
+                </div>
+
+                <!-- Canales de la lista seleccionada -->
+                <div class="section-header">
+                    <h2><i class="fas fa-satellite-dish"></i> Canales</h2>
+                    <div class="section-actions">
+                        <div class="search-box">
+                            <input type="text" id="searchChannel" placeholder="Buscar canal...">
+                            <i class="fas fa-search"></i>
+                        </div>
+                        <button id="clearFilter" class="btn-icon" title="Limpiar filtro">
+                            <i class="fas fa-times"></i>
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="channels-container" id="channelsContainer">
+                    <!-- Los canales se cargarán aquí -->
+                    <div class="empty-state">Selecciona una lista para ver los canales</div>
+                </div>
+
+                <!-- Estadísticas rápidas -->
+                <div class="quick-stats">
+                    <div class="stat-card mini">
+                        <i class="fas fa-users"></i>
+                        <div class="stat-info">
+                            <span class="stat-label">Disponibles</span>
+                            <span class="stat-value" id="availableUsers">0</span>
+                        </div>
+                    </div>
+                    <div class="stat-card mini">
+                        <i class="fas fa-broadcast-tower"></i>
+                        <div class="stat-info">
+                            <span class="stat-label">Canales</span>
+                            <span class="stat-value" id="channelCount">0</span>
+                        </div>
+                    </div>
+                    <div class="stat-card mini">
+                        <i class="fas fa-bolt"></i>
+                        <div class="stat-info">
+                            <span class="stat-label">Latencia</span>
+                            <span class="stat-value" id="quickLatency">-</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Panel derecho: Reproductor -->
+            <div class="right-panel">
+                <div class="player-container">
+                    <div class="player-header">
+                        <div class="channel-display">
+                            <h3 id="currentChannel">Selecciona un canal</h3>
+                            <div class="channel-tags">
+                                <span class="tag" id="currentQuality">-</span>
+                                <span class="tag" id="currentGroup">-</span>
+                            </div>
+                        </div>
+                        <div class="player-info" id="playerInfo">
+                            <div class="credentials-display">
+                                <span class="cred-label">Usuario:</span>
+                                <span id="currentUser" class="cred-value">-</span>
+                                <span class="cred-separator">|</span>
+                                <span class="cred-label">Pass:</span>
+                                <span id="currentPassword" class="cred-value">••••••</span>
+                            </div>
+                            <div class="connection-status">
+                                <span id="connectionStatus" class="status-badge">Desconectado</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Contenedor del reproductor -->
+                    <div class="video-container">
+                        <!-- Placeholder inicial -->
+                        <div id="playerPlaceholder" class="player-placeholder">
+                            <div class="placeholder-content">
+                                <i class="fas fa-play-circle"></i>
+                                <h4>Reproductor VENENO</h4>
+                                <p>Selecciona un canal para comenzar</p>
+                                <div class="placeholder-stats">
+                                    <div class="stat">
+                                        <i class="fas fa-redo-alt"></i>
+                                        <span>Reintentos automáticos</span>
+                                    </div>
+                                    <div class="stat">
+                                        <i class="fas fa-random"></i>
+                                        <span>Credenciales rotativas</span>
+                                    </div>
+                                    <div class="stat">
+                                        <i class="fas fa-shield-alt"></i>
+                                        <span>IP: 77.72.17.215</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Reproductor de video real -->
+                        <div id="videoWrapper" class="video-wrapper" style="display: none;">
+                            <!-- El reproductor de video se creará aquí dinámicamente -->
+                        </div>
+                        
+                        <!-- Indicador de carga -->
+                        <div id="loadingIndicator" class="loading-indicator" style="display: none;">
+                            <div class="loading-spinner"></div>
+                            <p>Conectando al stream...</p>
+                        </div>
+                        
+                        <!-- Información en tiempo real -->
+                        <div class="realtime-info">
+                            <div class="info-card">
+                                <i class="fas fa-user-clock"></i>
+                                <div class="info-content">
+                                    <span class="info-label">Último cambio</span>
+                                    <span id="lastChange" class="info-value">-</span>
+                                </div>
+                            </div>
+                            <div class="info-card">
+                                <i class="fas fa-history"></i>
+                                <div class="info-content">
+                                    <span class="info-label">Reintentos</span>
+                                    <span id="retryCount" class="info-value">0</span>
+                                </div>
+                            </div>
+                            <div class="info-card">
+                                <i class="fas fa-bolt"></i>
+                                <div class="info-content">
+                                    <span class="info-label">Latencia</span>
+                                    <span id="latency" class="info-value">-</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Controles principales -->
+                    <div class="player-controls">
+                        <div class="control-group main-controls">
+                            <button id="playChannel" class="btn-primary btn-large" disabled>
+                                <i class="fas fa-play"></i> Reproducir
+                            </button>
+                            <button id="stopChannel" class="btn-secondary btn-large" disabled>
+                                <i class="fas fa-stop"></i> Detener
+                            </button>
+                            <button id="nextCredentials" class="btn-warning btn-large">
+                                <i class="fas fa-random"></i> Cambiar Creds
+                            </button>
+                            <button id="forcePlay" class="btn-success btn-large" title="Forzar reproducción">
+                                <i class="fas fa-bolt"></i> Forzar
+                            </button>
+                        </div>
+                        <div class="control-group secondary-controls">
+                            <button id="testConnection" class="btn-test">
+                                <i class="fas fa-vial"></i> Test Conexión
+                            </button>
+                            <button id="saveChannel" class="btn-info">
+                                <i class="fas fa-star"></i> Favorito
+                            </button>
+                            <button id="copyUrl" class="btn-info" title="Copiar URL">
+                                <i class="fas fa-copy"></i>
+                            </button>
+                            <button id="fullscreenToggle" class="btn-info" title="Pantalla completa">
+                                <i class="fas fa-expand"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Tabs de información -->
+                    <div class="info-tabs">
+                        <div class="tabs-header">
+                            <button class="tab-btn active" data-tab="logs">
+                                <i class="fas fa-terminal"></i> Logs
+                            </button>
+                            <button class="tab-btn" data-tab="errors">
+                                <i class="fas fa-exclamation-triangle"></i> Errores
+                                <span class="badge" id="errorCount">0</span>
+                            </button>
+                            <button class="tab-btn" data-tab="credentials">
+                                <i class="fas fa-key"></i> Credenciales
+                            </button>
+                            <button class="tab-btn" data-tab="debug">
+                                <i class="fas fa-bug"></i> Depuración
+                            </button>
+                        </div>
+                        
+                        <div class="tabs-content">
+                            <!-- Tab Logs -->
+                            <div class="tab-pane active" id="tab-logs">
+                                <div class="logs-header">
+                                    <h4>Logs del Sistema</h4>
+                                    <div class="logs-actions">
+                                        <button id="clearLogs" class="btn-small">
+                                            <i class="fas fa-trash"></i> Limpiar
+                                        </button>
+                                        <button id="exportLogs" class="btn-small">
+                                            <i class="fas fa-download"></i> Exportar
+                                        </button>
+                                        <button id="toggleAutoScroll" class="btn-small active">
+                                            <i class="fas fa-anchor"></i> Auto-scroll
+                                        </button>
+                                    </div>
+                                </div>
+                                <div class="logs-content" id="systemLogs">
+                                    <div class="log-entry info">
+                                        <span class="log-time">[00:00:00]</span>
+                                        <span class="log-message">Sistema iniciado. Esperando selección de canal...</span>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Tab Errores -->
+                            <div class="tab-pane" id="tab-errors">
+                                <div class="errors-header">
+                                    <h4>Registro de Errores</h4>
+                                    <div class="errors-actions">
+                                        <button id="clearErrors" class="btn-small btn-danger">
+                                            <i class="fas fa-trash"></i> Limpiar
+                                        </button>
+                                        <button id="exportErrors" class="btn-small">
+                                            <i class="fas fa-file-export"></i> Exportar
+                                        </button>
+                                        <button id="analyzeErrors" class="btn-small">
+                                            <i class="fas fa-chart-pie"></i> Analizar
+                                        </button>
+                                    </div>
+                                </div>
+                                <div class="errors-content" id="errorLogs">
+                                    <div class="error-entry">
+                                        <div class="error-message">
+                                            No hay errores registrados
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Tab Credenciales -->
+                            <div class="tab-pane" id="tab-credentials">
+                                <div class="credentials-header">
+                                    <h4>Pool de Credenciales</h4>
+                                    <div class="credentials-actions">
+                                        <button id="refreshCredentials" class="btn-small">
+                                            <i class="fas fa-sync-alt"></i> Actualizar
+                                        </button>
+                                        <button id="addCredentials" class="btn-small">
+                                            <i class="fas fa-plus"></i> Agregar
+                                        </button>
+                                        <button id="unblockAll" class="btn-small">
+                                            <i class="fas fa-unlock"></i> Desbloquear
+                                        </button>
+                                    </div>
+                                </div>
+                                <div class="credentials-content" id="credentialsList">
+                                    <div class="loading">Cargando credenciales...</div>
+                                </div>
+                            </div>
+                            
+                            <!-- Tab Depuración -->
+                            <div class="tab-pane" id="tab-debug">
+                                <div class="debug-header">
+                                    <h4>Herramientas de Depuración</h4>
+                                    <div class="debug-actions">
+                                        <button id="runTests" class="btn-small">
+                                            <i class="fas fa-vial"></i> Tests
+                                        </button>
+                                        <button id="checkCompatibility" class="btn-small">
+                                            <i class="fas fa-check-circle"></i> Compatibilidad
+                                        </button>
+                                    </div>
+                                </div>
+                                <div class="debug-content">
+                                    <div class="debug-section">
+                                        <h5>Estado del Sistema</h5>
+                                        <div class="debug-grid">
+                                            <div class="debug-item">
+                                                <span class="debug-label">Reproduciendo:</span>
+                                                <span id="debugPlaying" class="debug-value">No</span>
+                                            </div>
+                                            <div class="debug-item">
+                                                <span class="debug-label">Canal Actual:</span>
+                                                <span id="debugChannel" class="debug-value">Ninguno</span>
+                                            </div>
+                                            <div class="debug-item">
+                                                <span class="debug-label">Usuario Actual:</span>
+                                                <span id="debugUser" class="debug-value">Ninguno</span>
+                                            </div>
+                                            <div class="debug-item">
+                                                <span class="debug-label">URL Generada:</span>
+                                                <span id="debugUrl" class="debug-value truncate">-</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="debug-section">
+                                        <h5>Pruebas Rápidas</h5>
+                                        <div class="debug-buttons">
+                                            <button id="testVideoElement" class="btn-small">
+                                                <i class="fas fa-video"></i> Test Video
+                                            </button>
+                                            <button id="testUrlParsing" class="btn-small">
+                                                <i class="fas fa-link"></i> Test URLs
+                                            </button>
+                                            <button id="testCredentials" class="btn-small">
+                                                <i class="fas fa-key"></i> Test Creds
+                                            </button>
+                                            <button id="dumpState" class="btn-small">
+                                                <i class="fas fa-database"></i> Estado
+                                            </button>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="debug-section">
+                                        <h5>Información Técnica</h5>
+                                        <div class="debug-info" id="techInfo">
+                                            Cargando información del navegador...
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <div class="footer-info">
+                <div class="server-info">
+                    <i class="fas fa-server"></i>
+                    <span>77.72.17.215:80</span>
+                    <span class="server-status" id="serverStatus">Online</span>
+                </div>
+                <div class="counters">
+                    <span><i class="fas fa-users"></i> <span id="userCount">0</span> usuarios</span>
+                    <span><i class="fas fa-tv"></i> <span id="totalChannels">0</span> canales</span>
+                    <span><i class="fas fa-database"></i> <span id="listCount">0</span> listas</span>
+                    <span><i class="fas fa-signal"></i> <span id="successRate">0%</span> éxito</span>
+                </div>
+            </div>
+            <div class="footer-controls">
+                <button id="settingsBtn" class="btn-icon" title="Configuración">
+                    <i class="fas fa-cog"></i>
+                </button>
+                <button id="helpBtn" class="btn-icon" title="Ayuda">
+                    <i class="fas fa-question-circle"></i>
+                </button>
+                <div class="version">v2.0</div>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Modal para logs de errores -->
+    <div id="errorModal" class="modal">
+        <div class="modal-content large">
+            <div class="modal-header">
+                <h3><i class="fas fa-exclamation-triangle"></i> Logs de Errores Detallados</h3>
+                <button class="modal-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="error-summary">
+                    <div class="summary-item">
+                        <span class="summary-label">Errores Totales:</span>
+                        <span class="summary-value error" id="totalErrors">0</span>
+                    </div>
+                    <div class="summary-item">
+                        <span class="summary-label">Última Hora:</span>
+                        <span class="summary-value warning" id="recentErrors">0</span>
+                    </div>
+                    <div class="summary-item">
+                        <span class="summary-label">Bloqueados:</span>
+                        <span class="summary-value" id="blockedUsers">0</span>
+                    </div>
+                    <div class="summary-item">
+                        <span class="summary-label">Tasa de Error:</span>
+                        <span class="summary-value" id="errorRate">0%</span>
+                    </div>
+                </div>
+                <div class="error-details" id="errorDetails">
+                    <!-- Los detalles de errores se cargarán aquí -->
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button id="exportAllErrors" class="btn-primary">
+                    <i class="fas fa-download"></i> Exportar Todos
+                </button>
+                <button id="clearAllErrors" class="btn-danger">
+                    <i class="fas fa-trash"></i> Limpiar Todo
+                </button>
+                <button id="fixCommonErrors" class="btn-warning">
+                    <i class="fas fa-magic"></i> Reparar Comunes
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal para subir M3U -->
+    <div id="uploadModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3><i class="fas fa-upload"></i> Subir Lista M3U</h3>
+                <button class="modal-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="upload-area" id="uploadArea">
+                    <i class="fas fa-cloud-upload-alt"></i>
+                    <p>Arrastra tu archivo M3U aquí o haz clic para seleccionar</p>
+                    <input type="file" id="m3uFile" accept=".m3u,.m3u8,.txt" hidden>
+                    <button class="btn-primary" id="selectFileBtn">Seleccionar Archivo</button>
+                </div>
+                <div class="upload-options">
+                    <div class="option">
+                        <input type="checkbox" id="parseCredentials" checked>
+                        <label for="parseCredentials">Extraer credenciales automáticamente</label>
+                    </div>
+                    <div class="option">
+                        <input type="checkbox" id="replaceExisting" checked>
+                        <label for="replaceExisting">Reemplazar lista existente</label>
+                    </div>
+                    <div class="option">
+                        <input type="checkbox" id="validateUrls" checked>
+                        <label for="validateUrls">Validar URLs</label>
+                    </div>
+                </div>
+                <div class="upload-progress" id="uploadProgress">
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="progressFill"></div>
+                    </div>
+                    <span class="progress-text" id="progressText">0%</span>
+                </div>
+                <div class="upload-stats" id="uploadStats" style="display: none;">
+                    <div class="stat">
+                        <span class="stat-label">Canales:</span>
+                        <span class="stat-value" id="uploadChannels">0</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-label">Credenciales:</span>
+                        <span class="stat-value" id="uploadCredentials">0</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-label">Errores:</span>
+                        <span class="stat-value error" id="uploadErrors">0</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal de configuración -->
+    <div id="settingsModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3><i class="fas fa-cog"></i> Configuración</h3>
+                <button class="modal-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="settings-section">
+                    <h4>Conexión</h4>
+                    <div class="setting">
+                        <label for="maxRetries">Máximo de Reintentos:</label>
+                        <input type="number" id="maxRetries" min="1" max="20" value="5">
+                    </div>
+                    <div class="setting">
+                        <label for="retryDelay">Delay entre Reintentos (ms):</label>
+                        <input type="number" id="retryDelay" min="500" max="10000" value="2000">
+                    </div>
+                    <div class="setting">
+                        <label for="connectionTimeout">Timeout Conexión (ms):</label>
+                        <input type="number" id="connectionTimeout" min="1000" max="30000" value="10000">
+                    </div>
+                </div>
+                <div class="settings-section">
+                    <h4>Reproducción</h4>
+                    <div class="setting">
+                        <label for="autoPlay">Auto-reproducir:</label>
+                        <input type="checkbox" id="autoPlay" checked>
+                    </div>
+                    <div class="setting">
+                        <label for="preferHls">Preferir HLS.js:</label>
+                        <input type="checkbox" id="preferHls">
+                    </div>
+                    <div class="setting">
+                        <label for="muteOnStart">Silenciar al inicio:</label>
+                        <input type="checkbox" id="muteOnStart" checked>
+                    </div>
+                </div>
+                <div class="settings-section">
+                    <h4>Interfaz</h4>
+                    <div class="setting">
+                        <label for="autoScrollLogs">Auto-scroll logs:</label>
+                        <input type="checkbox" id="autoScrollLogs" checked>
+                    </div>
+                    <div class="setting">
+                        <label for="showPasswords">Mostrar contraseñas:</label>
+                        <input type="checkbox" id="showPasswords">
+                    </div>
+                    <div class="setting">
+                        <label for="theme">Tema:</label>
+                        <select id="theme">
+                            <option value="dark">Oscuro</option>
+                            <option value="light">Claro</option>
+                            <option value="blue">Azul</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button id="saveSettings" class="btn-primary">
+                    <i class="fas fa-save"></i> Guardar
+                </button>
+                <button id="resetSettings" class="btn-secondary">
+                    <i class="fas fa-undo"></i> Restaurar
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/hls.js@latest"></script>
+    <script src="script.js"></script>
+</body>
+</html>
